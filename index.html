@@ -45,6 +45,8 @@ section{position:relative}h2{background:linear-gradient(90deg,#fff,#dbeafe);-web
 @keyframes orbit{from{transform:rotate(0deg) translateX(64px) rotate(0deg)}to{transform:rotate(360deg) translateX(64px) rotate(-360deg)}}
 h1 .grad{background-size:220% auto;animation:shineText 3.5s linear infinite}@keyframes shineText{to{background-position:220% center}}
 .badge{animation:badgeGlow 2.8s ease-in-out infinite}@keyframes badgeGlow{50%{box-shadow:0 0 24px rgba(56,189,248,.35);transform:translateY(-2px)}}
+
+.contactForm{max-width:680px;margin:30px auto 0;text-align:left;display:grid;gap:14px}.contactForm label{font-weight:850;color:#dbeafe}.contactForm input,.contactForm textarea{width:100%;margin-top:7px;background:rgba(2,6,23,.72);border:1px solid #28466b;border-radius:14px;color:#fff;padding:14px 15px;font:inherit;outline:none}.contactForm input:focus,.contactForm textarea:focus{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.14)}.contactForm button{border:0;cursor:pointer;font:inherit}
 </style></head><body><div class="progress" id="progress"></div>
 <nav><div class="wrap nav"><div class="logo">SUMEDH<span>.</span>PATIL</div><div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></div></nav>
 <header class="hero"><div class="wrap"><div class="heroGrid"><div>
@@ -113,10 +115,18 @@ h1 .grad{background-size:220% auto;animation:shineText 3.5s linear infinite}@key
 
 <section id="contact"><div class="wrap reveal"><div class="contact"><p class="kicker">Let’s Connect</p><h2>Need reliable production support for your team?</h2>
 <p class="muted">Based in Pune, India. I help teams with production support, incident management, Linux/cloud operations and support process improvement.</p>
-<a class="btn primary" href="mailto:sumedh12345678@gmail.com">Email Me</a><a class="btn ghost" href="https://www.linkedin.com/in/sumedhajaypatil">LinkedIn ↗</a><a class="btn ghost" href="https://github.com/sumedhpatil17">GitHub ↗</a>
+<form class="contactForm" id="contactForm">
+<label>Your Name<input id="cfName" type="text" placeholder="Enter your name" required></label>
+<label>Your Email<input id="cfEmail" type="email" placeholder="Enter your email" required></label>
+<label>Subject<input id="cfSubject" type="text" placeholder="Production support enquiry" required></label>
+<label>Message<textarea id="cfMessage" rows="5" placeholder="Write your message..." required></textarea></label>
+<button class="btn primary" type="submit">Send Message</button>
+</form><a class="btn ghost" href="mailto:sumedh12345678@gmail.com">Email Me</a><a class="btn ghost" href="https://www.linkedin.com/in/sumedhajaypatil">LinkedIn ↗</a><a class="btn ghost" href="https://github.com/sumedhpatil17">GitHub ↗</a>
 </div></div></section>
 <footer><div class="wrap">© 2026 Sumedh Patil • Production Support • Incident Management • Linux RHEL/OpenShift • AWS/Azure</div></footer>
 <script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('cfName').value.trim(),em=document.getElementById('cfEmail').value.trim(),su=document.getElementById('cfSubject').value.trim(),m=document.getElementById('cfMessage').value.trim();const body=`Name: ${n}\nEmail: ${em}\n\n${m}`;location.href=`mailto:sumedh12345678@gmail.com?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;});
 </script>
 </body></html>
