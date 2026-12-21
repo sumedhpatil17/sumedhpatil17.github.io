@@ -28,12 +28,22 @@ nav{background:rgba(5,11,22,.72)}h1{text-wrap:balance}.role{letter-spacing:.02em
 .avatar{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;font-size:28px;font-weight:950;color:white;background:linear-gradient(135deg,#0284c7,#7c3aed,#f97316);box-shadow:0 18px 42px rgba(37,99,235,.35);margin-bottom:20px}
 .marquee{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(125,211,252,.16);border-bottom:1px solid rgba(125,211,252,.16);padding:10px 0;margin-top:20px;color:#93c5fd;font-weight:800;font-size:13px;letter-spacing:.08em}.marquee span{display:inline-block;animation:move 18s linear infinite}@keyframes move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .glow{box-shadow:0 0 0 1px rgba(56,189,248,.12),0 30px 90px rgba(0,0,0,.45)}
-</style></head><body><div class="bg"></div>
+
+/* Animations */
+.orb{position:fixed;border-radius:50%;filter:blur(50px);opacity:.55;z-index:-1;animation:float 9s ease-in-out infinite}.orb.one{width:340px;height:340px;background:#0284c7;right:4%;top:8%}.orb.two{width:280px;height:280px;background:#7c3aed;left:3%;bottom:8%;animation-delay:-3s}.orb.three{width:200px;height:200px;background:#f97316;right:22%;bottom:4%;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-34px) scale(1.08)}}
+.panel{animation:rise .8s ease both}.panel:nth-child(2){animation-delay:.12s}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.avatar{animation:pulseGlow 3s ease-in-out infinite}@keyframes pulseGlow{0%,100%{box-shadow:0 18px 42px rgba(37,99,235,.35)}50%{box-shadow:0 18px 58px rgba(124,58,237,.55)}}
+.card{position:relative;overflow:hidden}.card:before{content:"";position:absolute;inset:-80% -30%;background:linear-gradient(115deg,transparent 42%,rgba(125,211,252,.20),transparent 58%);transform:translateX(-70%) rotate(8deg);transition:.7s}.card:hover:before{transform:translateX(70%) rotate(8deg)}
+.tab.active{box-shadow:0 10px 28px rgba(37,99,235,.35)}.stat b{background:linear-gradient(90deg,#fff,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cursorGlow{position:fixed;width:360px;height:360px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(56,189,248,.16),transparent 65%);transform:translate(-50%,-50%);z-index:0}
+.typing:after{content:"▋";color:#38bdf8;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+</style></head><body><div class="bg"></div><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div><div class="cursorGlow" id="cursorGlow"></div>
 <nav><div class="logo">SUMEDH<span>.</span>PATIL</div><div class="navlinks"><a href="https://www.linkedin.com/in/sumedhajaypatil">LinkedIn</a><a href="https://github.com/sumedhpatil17">GitHub</a><a href="mailto:sumedh12345678@gmail.com">Email</a></div></nav>
 <main class="shell">
 <aside class="panel glow"><div class="avatar">SP</div>
 <span class="badge">Production Support • Incident Management • Linux &amp; Cloud</span>
-<h1>Keeping production <span class="grad">stable, secure</span> &amp; supported.</h1>
+<h1>Keeping production <span class="grad typing" id="typed">stable, secure</span> &amp; supported.</h1>
 <p class="role">Sumedh Patil</p>
 <p class="muted">Technical Operations Support Specialist with 6+ years across Linux RHEL/OpenShift, AWS/Azure, Zendesk and ServiceNow. Ex-Red Hat, Pune, India.</p>
 <a class="btn primary" href="mailto:sumedh12345678@gmail.com">Work With Me</a><a class="btn ghost" href="https://www.linkedin.com/in/sumedhajaypatil">LinkedIn ↗</a>
@@ -76,5 +86,9 @@ nav{background:rgba(5,11,22,.72)}h1{text-wrap:balance}.role{letter-spacing:.02em
 </div>
 </section></main>
 <footer>© 2026 Sumedh Patil • Production Support • Incident Management • Linux RHEL/OpenShift • AWS/Azure</footer>
-<script>document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.view').forEach(e=>e.classList.remove('active'));t.classList.add('active');document.getElementById(t.dataset.view).classList.add('active')});</script>
+<script>document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.view').forEach(e=>e.classList.remove('active'));t.classList.add('active');document.getElementById(t.dataset.view).classList.add('active')});
+const glow=document.getElementById('cursorGlow');addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+document.querySelectorAll('.card,.stat').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(800px) rotateX(${-y*5}deg) rotateY(${x*5}deg) translateY(-4px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+const words=['stable, secure','fast to recover','SLA protected','incident ready'];let wi=0;setInterval(()=>{wi=(wi+1)%words.length;document.getElementById('typed').textContent=words[wi]},2600);
+</script>
 </body></html>
